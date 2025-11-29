@@ -12,7 +12,7 @@ const experiences = [
     location: "Bangalore, Karnataka",
     period: "Current",
     description:
-      "Working as an apprentice, gaining hands-on experience in financial technology and software development practices at one of the world's leading financial institutions.",
+      "Working as an apprentice, gaining hands-on experience in financial technology and software development practices at one of the world's leading fintech companies.",
     skills: ["Financial Tech", "Software Development", "Problem Solving"],
     featured: true,
   },
