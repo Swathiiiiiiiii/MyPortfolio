@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { ArrowDown, Github, Linkedin, Mail, FileText, Download } from "lucide-react";
+import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const roles = [
@@ -140,17 +140,6 @@ export default function HeroSection() {
           >
             <Mail className="mr-2 h-4 w-4" />
             Get in Touch
-          </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            asChild
-            data-testid="button-download-resume"
-          >
-            <a href="/resume.pdf" download="ANSwathi_Resume.pdf">
-              <Download className="mr-2 h-4 w-4" />
-              Download Resume
-            </a>
           </Button>
         </motion.div>
 
