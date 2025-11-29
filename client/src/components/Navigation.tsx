@@ -48,7 +48,7 @@ export default function Navigation() {
       >
         <nav className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
           <button
-            onClick={() => scrollToSection("#hero")}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="flex items-center gap-3"
             data-testid="link-home"
           >
