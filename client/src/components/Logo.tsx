@@ -26,9 +26,9 @@ export default function Logo({ size = "md", animated = true }: LogoProps) {
       >
         <defs>
           <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="hsl(262 83% 58%)" />
-            <stop offset="50%" stopColor="hsl(280 70% 55%)" />
-            <stop offset="100%" stopColor="hsl(187 85% 43%)" />
+            <stop offset="0%" stopColor="hsl(12 76% 61%)" />
+            <stop offset="50%" stopColor="hsl(38 92% 50%)" />
+            <stop offset="100%" stopColor="hsl(162 63% 41%)" />
           </linearGradient>
           <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="2" result="coloredBlur" />

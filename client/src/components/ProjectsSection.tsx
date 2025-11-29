@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ExternalLink, Github, Shield, Ambulance, Bug, Leaf } from "lucide-react";
+import { ExternalLink, Github, Shield, Ambulance, Bug, Leaf, Brain, Database, Lock, Zap } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,7 +13,7 @@ const projects = [
     icon: Shield,
     tech: ["Blockchain", "Encryption", "Access Control", "Web3"],
     github: "#",
-    gradient: "from-purple-500 to-pink-500",
+    gradient: "from-primary to-rose-500",
     date: "Oct 2024",
   },
   {
@@ -33,7 +33,7 @@ const projects = [
     icon: Bug,
     tech: ["Random Forest", "Flask", "Scikit-learn", "Security"],
     github: "#",
-    gradient: "from-blue-500 to-cyan-500",
+    gradient: "from-accent to-teal-600",
     date: "Sep 2024",
   },
   {
@@ -43,8 +43,48 @@ const projects = [
     icon: Leaf,
     tech: ["TensorFlow", "Deep Learning", "Streamlit", "Computer Vision"],
     github: "#",
-    gradient: "from-green-500 to-emerald-500",
+    gradient: "from-emerald-500 to-green-600",
     date: "Oct 2024",
+  },
+  {
+    title: "Smart Traffic Management",
+    description:
+      "Computer vision-based traffic analysis system using YOLO for vehicle detection and counting. Implements adaptive signal control based on real-time traffic density.",
+    icon: Brain,
+    tech: ["YOLO", "OpenCV", "Python", "Computer Vision"],
+    github: "#",
+    gradient: "from-amber-500 to-orange-500",
+    date: "Aug 2024",
+  },
+  {
+    title: "Student Performance Predictor",
+    description:
+      "Machine learning model to predict student academic performance using historical data. Features data visualization dashboard with Pandas and Matplotlib.",
+    icon: Database,
+    tech: ["Pandas", "Scikit-learn", "Matplotlib", "Flask"],
+    github: "#",
+    gradient: "from-yellow-500 to-amber-600",
+    date: "July 2024",
+  },
+  {
+    title: "Secure File Encryption Tool",
+    description:
+      "Desktop application for secure file encryption using AES-256. Features password-protected encryption with key derivation and secure file handling.",
+    icon: Lock,
+    tech: ["Python", "Cryptography", "AES-256", "Tkinter"],
+    github: "#",
+    gradient: "from-slate-600 to-zinc-700",
+    date: "June 2024",
+  },
+  {
+    title: "Real-time Sentiment Analyzer",
+    description:
+      "NLP-based sentiment analysis tool that analyzes text and social media data in real-time. Uses BERT for accurate sentiment classification.",
+    icon: Zap,
+    tech: ["NLP", "BERT", "Transformers", "Streamlit"],
+    github: "#",
+    gradient: "from-pink-500 to-rose-600",
+    date: "May 2024",
   },
 ];
 

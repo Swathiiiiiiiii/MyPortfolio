@@ -125,7 +125,7 @@ export default function ExperienceSection() {
             </div>
 
             <div className="relative">
-              <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-purple-500 to-accent" />
+              <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-amber-500 to-accent" />
 
               <div className="space-y-6">
                 {education.map((edu, index) => (

@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { ArrowDown, Github, Linkedin, Mail, FileText } from "lucide-react";
+import { ArrowDown, Github, Linkedin, Mail, FileText, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const roles = [
@@ -62,7 +62,7 @@ export default function HeroSection() {
           className="mb-8"
         >
           <div className="relative inline-block">
-            <div className="w-40 h-40 md:w-52 md:h-52 rounded-full bg-gradient-to-br from-primary via-purple-500 to-accent p-1 mx-auto">
+            <div className="w-40 h-40 md:w-52 md:h-52 rounded-full bg-gradient-to-br from-primary via-amber-500 to-accent p-1 mx-auto">
               <div className="w-full h-full rounded-full bg-card flex items-center justify-center overflow-hidden">
                 <div className="text-6xl md:text-7xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                   AS
@@ -70,7 +70,7 @@ export default function HeroSection() {
               </div>
             </div>
             <motion.div
-              className="absolute -inset-2 rounded-full bg-gradient-to-r from-primary/20 via-purple-500/20 to-accent/20 blur-xl -z-10"
+              className="absolute -inset-2 rounded-full bg-gradient-to-r from-primary/20 via-amber-500/20 to-accent/20 blur-xl -z-10"
               animate={{
                 scale: [1, 1.1, 1],
                 opacity: [0.5, 0.8, 0.5],
@@ -90,7 +90,7 @@ export default function HeroSection() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6"
         >
-          <span className="bg-gradient-to-r from-primary via-purple-400 to-accent bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-primary via-amber-400 to-accent bg-clip-text text-transparent">
             A N Swathi
           </span>
         </motion.h1>
@@ -127,7 +127,7 @@ export default function HeroSection() {
           <Button
             size="lg"
             onClick={scrollToProjects}
-            className="bg-gradient-to-r from-primary to-purple-600 border-0 text-white"
+            className="bg-gradient-to-r from-primary to-amber-500 border-0 text-white"
             data-testid="button-view-projects"
           >
             View Projects
@@ -140,6 +140,17 @@ export default function HeroSection() {
           >
             <Mail className="mr-2 h-4 w-4" />
             Get in Touch
+          </Button>
+          <Button
+            size="lg"
+            variant="outline"
+            asChild
+            data-testid="button-download-resume"
+          >
+            <a href="/resume.pdf" download="ANSwathi_Resume.pdf">
+              <Download className="mr-2 h-4 w-4" />
+              Download Resume
+            </a>
           </Button>
         </motion.div>
 

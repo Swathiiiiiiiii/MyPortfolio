@@ -22,7 +22,7 @@ export default function SectionHeader({
       <h2
         className={`text-3xl md:text-4xl lg:text-5xl font-bold mb-4 ${
           gradient
-            ? "bg-gradient-to-r from-primary via-purple-400 to-accent bg-clip-text text-transparent"
+            ? "bg-gradient-to-r from-primary via-amber-400 to-accent bg-clip-text text-transparent"
             : ""
         }`}
       >

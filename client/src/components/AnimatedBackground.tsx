@@ -46,8 +46,8 @@ export default function AnimatedBackground() {
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
-      const primaryColor = theme === "dark" ? "147, 51, 234" : "139, 92, 246";
-      const accentColor = theme === "dark" ? "6, 182, 212" : "14, 165, 233";
+      const primaryColor = theme === "dark" ? "234, 88, 67" : "231, 104, 75";
+      const accentColor = theme === "dark" ? "52, 168, 133" : "39, 151, 118";
 
       particles.forEach((particle, index) => {
         particle.x += particle.speedX;

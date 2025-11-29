@@ -9,8 +9,8 @@ const skillCategories = [
   {
     title: "Languages",
     icon: Code,
-    color: "text-purple-500",
-    bgColor: "bg-purple-500/10",
+    color: "text-primary",
+    bgColor: "bg-primary/10",
     skills: [
       { name: "Python", level: 90 },
       { name: "Java", level: 85 },
@@ -23,8 +23,8 @@ const skillCategories = [
   {
     title: "Frameworks & Libraries",
     icon: Server,
-    color: "text-blue-500",
-    bgColor: "bg-blue-500/10",
+    color: "text-accent",
+    bgColor: "bg-accent/10",
     skills: [
       { name: "TensorFlow", level: 85 },
       { name: "Flask", level: 88 },
@@ -37,8 +37,8 @@ const skillCategories = [
   {
     title: "Databases",
     icon: Database,
-    color: "text-green-500",
-    bgColor: "bg-green-500/10",
+    color: "text-emerald-500",
+    bgColor: "bg-emerald-500/10",
     skills: [
       { name: "MySQL", level: 85 },
       { name: "MongoDB", level: 75 },
@@ -47,8 +47,8 @@ const skillCategories = [
   {
     title: "Tools",
     icon: Wrench,
-    color: "text-orange-500",
-    bgColor: "bg-orange-500/10",
+    color: "text-amber-500",
+    bgColor: "bg-amber-500/10",
     skills: [
       { name: "Git", level: 88 },
       { name: "GitHub", level: 90 },
@@ -60,8 +60,8 @@ const skillCategories = [
   {
     title: "Concepts",
     icon: Brain,
-    color: "text-pink-500",
-    bgColor: "bg-pink-500/10",
+    color: "text-rose-500",
+    bgColor: "bg-rose-500/10",
     skills: [
       { name: "Machine Learning", level: 88 },
       { name: "Data Structures", level: 90 },

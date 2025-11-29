@@ -26,9 +26,9 @@ const achievements = [
     subtitle: "IEEE YESIST12 Global Challenge",
     organization: "IEEE 2025",
     icon: Award,
-    color: "text-purple-500",
-    bgColor: "bg-purple-500/10",
-    borderColor: "border-purple-500/30",
+    color: "text-primary",
+    bgColor: "bg-primary/10",
+    borderColor: "border-primary/30",
   },
 ];
 
@@ -131,8 +131,8 @@ export default function AchievementsSection() {
         <div className="grid lg:grid-cols-2 gap-12">
           <div>
             <div className="flex items-center gap-3 mb-8">
-              <div className="p-2 rounded-md bg-blue-500/10">
-                <BookOpen className="h-5 w-5 text-blue-500" />
+              <div className="p-2 rounded-md bg-accent/10">
+                <BookOpen className="h-5 w-5 text-accent" />
               </div>
               <h3 className="text-2xl font-semibold">Certifications</h3>
             </div>
@@ -170,8 +170,8 @@ export default function AchievementsSection() {
 
           <div>
             <div className="flex items-center gap-3 mb-8">
-              <div className="p-2 rounded-md bg-green-500/10">
-                <Users className="h-5 w-5 text-green-500" />
+              <div className="p-2 rounded-md bg-emerald-500/10">
+                <Users className="h-5 w-5 text-emerald-500" />
               </div>
               <h3 className="text-2xl font-semibold">Extracurricular</h3>
             </div>
