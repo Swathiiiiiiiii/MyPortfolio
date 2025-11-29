@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Linkedin, Github, Phone, Send, MapPin } from "lucide-react";
+import { Mail, Linkedin, Github, Send, MapPin } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,12 +15,6 @@ const contactInfo = [
     label: "Email",
     value: "swathi.1si22cs001@gmail.com",
     href: "mailto:swathi.1si22cs001@gmail.com",
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: "+91 9632598430",
-    href: "tel:+919632598430",
   },
   {
     icon: Linkedin,
