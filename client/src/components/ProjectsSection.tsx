@@ -24,7 +24,7 @@ const projects = [
     tech: ["Machine Learning", "Real-time Data", "Location API", "Flask"],
     github: "#",
     gradient: "from-red-500 to-orange-500",
-    date: "In Progress",
+    date: "Nov 2024",
   },
   {
     title: "Cyber Attack Prediction",
