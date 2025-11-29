@@ -22,9 +22,9 @@ const achievements = [
     borderColor: "border-yellow-500/30",
   },
   {
-    title: "Best Ambassador Award",
-    subtitle: "IEEE YESIST12 Global Challenge",
-    organization: "IEEE 2025",
+    title: "Hackathon Winner",
+    subtitle: "Smart India Hackathon 2023/24",
+    organization: "Ministry of Education",
     icon: Award,
     color: "text-primary",
     bgColor: "bg-primary/10",
@@ -61,16 +61,10 @@ const certifications = [
 
 const extracurricular = [
   {
-    title: "Joint Secretary",
-    organization: "IEEE Membership Development Committee (MDC)",
-    icon: Users,
-    description: "Leading membership growth initiatives and community engagement",
-  },
-  {
-    title: "7 Hackathons",
+    title: "7+ Hackathons",
     organization: "Including SIH 2023/24 & HackkShetra",
     icon: Zap,
-    description: "Active participant in national-level hackathons",
+    description: "Active participant in national-level hackathons and coding competitions",
   },
 ];
 

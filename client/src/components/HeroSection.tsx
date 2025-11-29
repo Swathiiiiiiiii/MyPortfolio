@@ -6,9 +6,9 @@ import { Button } from "@/components/ui/button";
 const roles = [
   "Computer Science Engineer",
   "Machine Learning Enthusiast",
-  "IEEE MDC Joint Secretary",
   "Blockchain Developer",
   "AI Innovator",
+  "Full Stack Developer",
 ];
 
 export default function HeroSection() {
