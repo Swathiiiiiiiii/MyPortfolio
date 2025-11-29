@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { ArrowDown, Github, Linkedin, Mail, FileText, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import profilePhoto from "@assets/IMG-20251129-WA0024_1764422337452.jpg";
 
 const roles = [
   "Computer Science Engineer",
@@ -56,29 +57,86 @@ export default function HeroSection() {
     >
       <div className="max-w-5xl mx-auto text-center">
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
-          className="mb-8"
+          initial={{ opacity: 0, scale: 0.8, y: -30 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="mb-8 perspective"
         >
-          <div className="relative inline-block">
-            <div className="w-40 h-40 md:w-52 md:h-52 rounded-full bg-gradient-to-br from-primary via-amber-500 to-accent p-1 mx-auto">
-              <div className="w-full h-full rounded-full bg-card flex items-center justify-center overflow-hidden">
-                <div className="text-6xl md:text-7xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                  AS
-                </div>
-              </div>
-            </div>
+          <div className="relative inline-block" style={{ perspective: "1000px" }}>
             <motion.div
-              className="absolute -inset-2 rounded-full bg-gradient-to-r from-primary/20 via-amber-500/20 to-accent/20 blur-xl -z-10"
               animate={{
-                scale: [1, 1.1, 1],
-                opacity: [0.5, 0.8, 0.5],
+                rotateX: [0, 5, -5, 0],
+                rotateY: [0, -10, 10, 0],
+                rotateZ: [0, 2, -2, 0],
               }}
               transition={{
-                duration: 3,
+                duration: 6,
                 repeat: Infinity,
                 ease: "easeInOut",
+              }}
+              style={{
+                transformStyle: "preserve-3d",
+              }}
+              className="w-40 h-40 md:w-56 md:h-56 relative"
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-primary via-amber-500 to-accent rounded-3xl p-1 shadow-2xl" style={{
+                boxShadow: "0 20px 60px rgba(12, 76%, 61%, 0.3), 0 0 80px rgba(162, 63%, 41%, 0.2)",
+              }}>
+                <img
+                  src={profilePhoto}
+                  alt="A N Swathi"
+                  className="w-full h-full rounded-3xl object-cover shadow-lg"
+                  style={{
+                    boxShadow: "inset 0 0 30px rgba(0,0,0,0.2)",
+                  }}
+                />
+              </div>
+
+              <motion.div
+                className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/30 to-accent/30"
+                animate={{
+                  opacity: [0.5, 0.8, 0.5],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                }}
+                style={{
+                  filter: "blur(15px)",
+                  transform: "scale(1.1)",
+                }}
+              />
+            </motion.div>
+
+            <motion.div
+              className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-primary/20 via-amber-500/20 to-accent/20 -z-10"
+              animate={{
+                scale: [1, 1.15, 1],
+                opacity: [0.4, 0.7, 0.4],
+              }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              style={{
+                filter: "blur(20px)",
+              }}
+            />
+
+            <motion.div
+              className="absolute -inset-8 rounded-3xl bg-gradient-to-r from-primary/10 to-accent/10 -z-20"
+              animate={{
+                scale: [1, 1.2, 1],
+                opacity: [0.2, 0.5, 0.2],
+              }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              style={{
+                filter: "blur(30px)",
               }}
             />
           </div>
