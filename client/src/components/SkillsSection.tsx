@@ -75,7 +75,11 @@ const skillCategories = [
 
 export default function SkillsSection() {
   return (
-    <section id="skills" className="py-24 px-6">
+    <section
+      id="skills"
+      className="py-24 px-6 relative"
+    >
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,_rgba(94,234,212,0.12),_transparent_55%),radial-gradient(circle_at_bottom_right,_rgba(129,140,248,0.14),_transparent_60%)]" />
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           title="Skills & Expertise"
@@ -90,9 +94,10 @@ export default function SkillsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: categoryIndex * 0.1 }}
+              className="group"
             >
               <Card
-                className="p-6 h-full"
+                className="p-6 h-full bg-card/80 backdrop-blur-2xl border border-border/60 group-hover:border-primary/40 group-hover:shadow-[0_0_40px_rgba(129,140,248,0.25)] transition-all duration-300"
                 data-testid={`card-skill-category-${categoryIndex}`}
               >
                 <div className="flex items-center gap-3 mb-6">
@@ -122,7 +127,7 @@ export default function SkillsSection() {
                       </div>
                       <Progress
                         value={skill.level}
-                        className="h-1.5"
+                        className="h-1.5 overflow-hidden"
                       />
                     </motion.div>
                   ))}

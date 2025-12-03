@@ -90,7 +90,11 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 px-6">
+    <section
+      id="contact"
+      className="py-24 px-6 relative"
+    >
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.12),_transparent_55%),radial-gradient(circle_at_bottom,_rgba(129,140,248,0.14),_transparent_60%)]" />
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           title="Get In Touch"
@@ -104,7 +108,10 @@ export default function ContactSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <Card className="p-8" data-testid="card-contact-form">
+            <Card
+              className="p-8 bg-card/80 backdrop-blur-2xl border border-border/60 hover:border-primary/40 hover:shadow-[0_0_40px_rgba(56,189,248,0.22)] transition-all duration-300"
+              data-testid="card-contact-form"
+            >
               <h3 className="text-2xl font-semibold mb-6">Send a Message</h3>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -216,7 +223,7 @@ export default function ContactSection() {
                   className="block"
                   data-testid={`link-contact-${contact.label.toLowerCase()}`}
                 >
-                  <Card className="p-4 flex items-center gap-4 hover:border-primary/30 transition-colors cursor-pointer">
+                  <Card className="p-4 flex items-center gap-4 bg-card/80 backdrop-blur-2xl border border-border/60 hover:border-accent/40 hover:shadow-[0_0_35px_rgba(94,234,212,0.22)] transition-all duration-300 cursor-pointer">
                     <div className="p-2 rounded-md bg-primary/10">
                       <contact.icon className="h-5 w-5 text-primary" />
                     </div>

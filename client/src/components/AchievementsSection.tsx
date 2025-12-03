@@ -70,7 +70,11 @@ const extracurricular = [
 
 export default function AchievementsSection() {
   return (
-    <section id="achievements" className="py-24 px-6 bg-muted/30">
+    <section
+      id="achievements"
+      className="py-24 px-6 relative"
+    >
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(250,204,21,0.12),_transparent_55%),radial-gradient(circle_at_bottom,_rgba(56,189,248,0.1),_transparent_60%)]" />
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           title="Achievements & Certifications"
@@ -86,16 +90,17 @@ export default function AchievementsSection() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-6">
-            {achievements.map((achievement, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                <Card
-                  className={`p-6 border-2 ${achievement.borderColor} bg-gradient-to-br from-background to-muted/50`}
+              {achievements.map((achievement, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="group"
+                >
+                  <Card
+                    className={`p-6 border-2 ${achievement.borderColor} bg-card/80 backdrop-blur-2xl group-hover:shadow-[0_0_45px_rgba(250,204,21,0.25)] group-hover:-translate-y-1 transition-all duration-300`}
                   data-testid={`card-achievement-${index}`}
                 >
                   <div className="flex items-start gap-4">
@@ -141,7 +146,7 @@ export default function AchievementsSection() {
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                 >
                   <Card
-                    className="p-4 flex items-center justify-between"
+                    className="p-4 flex items-center justify-between bg-card/80 backdrop-blur-2xl border border-border/60 hover:border-primary/40 hover:-translate-y-1 hover:shadow-[0_0_35px_rgba(56,189,248,0.22)] transition-all duration-300"
                     data-testid={`card-certification-${index}`}
                   >
                     <div className="flex items-center gap-4">
@@ -180,7 +185,7 @@ export default function AchievementsSection() {
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                 >
                   <Card
-                    className="p-6"
+                    className="p-6 bg-card/80 backdrop-blur-2xl border border-border/60 hover:border-accent/40 hover:-translate-y-1 hover:shadow-[0_0_35px_rgba(45,212,191,0.22)] transition-all duration-300"
                     data-testid={`card-extracurricular-${index}`}
                   >
                     <div className="flex items-start gap-4">

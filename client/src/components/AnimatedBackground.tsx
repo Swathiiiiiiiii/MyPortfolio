@@ -29,8 +29,9 @@ export default function AnimatedBackground() {
 
     const createParticles = () => {
       particles = [];
-      const particleCount = Math.floor((canvas.width * canvas.height) / 15000);
-      
+      // Slightly denser field for a more futuristic, immersive feel
+      const particleCount = Math.floor((canvas.width * canvas.height) / 12000);
+
       for (let i = 0; i < particleCount; i++) {
         particles.push({
           x: Math.random() * canvas.width,
@@ -45,9 +46,10 @@ export default function AnimatedBackground() {
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
-      const primaryColor = theme === "dark" ? "234, 88, 67" : "231, 104, 75";
-      const accentColor = theme === "dark" ? "52, 168, 133" : "39, 151, 118";
+
+      // Slightly more neon, futuristic palette while respecting theme
+      const primaryColor = theme === "dark" ? "129, 140, 248" : "56, 189, 248"; // indigo / sky
+      const accentColor = theme === "dark" ? "45, 212, 191" : "94, 234, 212";   // teal / cyan
 
       particles.forEach((particle, index) => {
         particle.x += particle.speedX;

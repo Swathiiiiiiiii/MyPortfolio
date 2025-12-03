@@ -52,8 +52,11 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="min-h-screen flex items-center justify-center relative px-6 pt-20"
+      className="min-h-screen flex items-center justify-center relative px-6 pt-24"
     >
+      {/* soft radial glow behind the hero for a more futuristic focus */}
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.12),_transparent_55%),radial-gradient(circle_at_bottom,_rgba(129,140,248,0.18),_transparent_55%)]" />
+
       <div className="max-w-5xl mx-auto text-center">
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
@@ -111,11 +114,15 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10"
+          className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
         >
           Pursuing B.E. in Computer Science at SIT with{" "}
-          <span className="text-primary font-semibold">9.7 CGPA</span>. 
-          Building innovative solutions in AI, Blockchain, and Cybersecurity.
+          <span className="text-primary font-semibold">9.7 CGPA</span>, crafting
+          high-impact solutions across{" "}
+          <span className="text-accent font-semibold">
+            AI, Blockchain, and Cybersecurity
+          </span>{" "}
+          with a strong focus on real-world innovation.
         </motion.p>
 
         <motion.div

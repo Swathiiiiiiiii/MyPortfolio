@@ -90,7 +90,11 @@ const projects = [
 
 export default function ProjectsSection() {
   return (
-    <section id="projects" className="py-24 px-6 bg-muted/30">
+    <section
+      id="projects"
+      className="py-24 px-6 relative"
+    >
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.1),_transparent_55%),radial-gradient(circle_at_bottom,_rgba(45,212,191,0.14),_transparent_60%)]" />
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           title="Featured Projects"
@@ -104,10 +108,11 @@ export default function ProjectsSection() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+              className="group"
             >
               <Card
-                className="group p-6 h-full border border-border/50 hover:border-primary/30 transition-all duration-300"
+                className="group p-6 h-full border border-border/60 bg-card/80 backdrop-blur-2xl hover:border-primary/40 hover:shadow-[0_0_45px_rgba(56,189,248,0.25)] hover:-translate-y-1 transition-all duration-300"
                 data-testid={`card-project-${index}`}
               >
                 <div className="flex items-start justify-between mb-4">

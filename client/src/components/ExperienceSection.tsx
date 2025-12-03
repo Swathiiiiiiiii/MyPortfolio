@@ -45,7 +45,11 @@ const education = [
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="py-24 px-6">
+    <section
+      id="experience"
+      className="py-24 px-6 relative"
+    >
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_left,_rgba(56,189,248,0.08),_transparent_55%),radial-gradient(circle_at_right,_rgba(129,140,248,0.12),_transparent_55%)]" />
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           title="Experience & Education"
@@ -69,11 +73,12 @@ export default function ExperienceSection() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="group"
                 >
                   <Card
-                    className={`p-6 border ${
+                    className={`p-6 border bg-card/70 backdrop-blur-xl hover:-translate-y-1 hover:shadow-xl transition-all duration-300 ${
                       exp.featured
-                        ? "border-primary/30 bg-gradient-to-br from-primary/5 to-accent/5"
+                        ? "border-primary/40 shadow-[0_0_40px_rgba(56,189,248,0.25)]"
                         : ""
                     }`}
                     data-testid={`card-experience-${index}`}
@@ -135,14 +140,14 @@ export default function ExperienceSection() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
-                    className="relative pl-10"
+                    className="relative pl-10 group"
                   >
                     <div className="absolute left-2 top-2 w-4 h-4 rounded-full bg-gradient-to-r from-primary to-accent" />
                     <Card
-                      className={`p-6 ${
+                      className={`p-6 bg-card/70 backdrop-blur-xl hover:-translate-y-1 hover:shadow-xl transition-all duration-300 ${
                         edu.featured
-                          ? "border-primary/30 bg-gradient-to-br from-primary/5 to-accent/5"
-                          : ""
+                          ? "border border-primary/40 shadow-[0_0_40px_rgba(129,140,248,0.25)]"
+                          : "border border-border/60"
                       }`}
                       data-testid={`card-education-${index}`}
                     >

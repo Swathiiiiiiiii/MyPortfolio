@@ -17,8 +17,9 @@ export default function SectionHeader({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.5 }}
-      className="text-center mb-16"
+      className="text-center mb-16 relative"
     >
+      <div className="pointer-events-none absolute -inset-x-10 -top-6 h-16 -z-10 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.18),_transparent_60%)]" />
       <h2
         className={`text-3xl md:text-4xl lg:text-5xl font-bold mb-4 ${
           gradient
