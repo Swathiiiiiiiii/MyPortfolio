@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Download } from "lucide-react";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import { Button } from "@/components/ui/button";
+import { generateResumePdf } from "@/lib/resume";
 
 const navLinks = [
-  { href: "#about", label: "About" },
+  { href: "#hero", label: "About" },
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
@@ -70,6 +71,15 @@ export default function Navigation() {
           </div>
 
           <div className="flex items-center gap-2">
+            <Button
+              size="sm"
+              onClick={() => generateResumePdf()}
+              className="hidden sm:inline-flex bg-gradient-to-r from-primary to-amber-500 border-0 text-white"
+              data-testid="button-nav-resume"
+            >
+              <Download className="mr-2 h-4 w-4" />
+              Resume
+            </Button>
             <ThemeToggle />
             <Button
               size="icon"
@@ -106,6 +116,18 @@ export default function Navigation() {
                   {link.label}
                 </motion.button>
               ))}
+              <Button
+                size="lg"
+                onClick={() => {
+                  generateResumePdf();
+                  setIsMobileMenuOpen(false);
+                }}
+                className="mt-4 bg-gradient-to-r from-primary to-amber-500 border-0 text-white"
+                data-testid="button-mobile-resume"
+              >
+                <Download className="mr-2 h-4 w-4" />
+                Download Resume
+              </Button>
             </div>
           </motion.div>
         )}

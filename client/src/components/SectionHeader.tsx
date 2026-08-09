@@ -21,7 +21,7 @@ export default function SectionHeader({
     >
       <div className="pointer-events-none absolute -inset-x-10 -top-6 h-16 -z-10 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.18),_transparent_60%)]" />
       <h2
-        className={`text-3xl md:text-4xl lg:text-5xl font-bold mb-4 ${
+        className={`font-display text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4 text-balance ${
           gradient
             ? "bg-gradient-to-r from-primary via-amber-400 to-accent bg-clip-text text-transparent"
             : ""

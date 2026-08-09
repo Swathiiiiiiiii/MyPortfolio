@@ -1,77 +1,8 @@
 import { motion } from "framer-motion";
-import { Code, Database, Wrench, Brain, Server } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import SectionHeader from "./SectionHeader";
-
-const skillCategories = [
-  {
-    title: "Languages",
-    icon: Code,
-    color: "text-primary",
-    bgColor: "bg-primary/10",
-    skills: [
-      { name: "Python", level: 90 },
-      { name: "Java", level: 85 },
-      { name: "JavaScript", level: 80 },
-      { name: "C", level: 75 },
-      { name: "SQL", level: 85 },
-      { name: "HTML/CSS", level: 90 },
-    ],
-  },
-  {
-    title: "Frameworks & Libraries",
-    icon: Server,
-    color: "text-accent",
-    bgColor: "bg-accent/10",
-    skills: [
-      { name: "TensorFlow", level: 85 },
-      { name: "Flask", level: 88 },
-      { name: "Streamlit", level: 85 },
-      { name: "Scikit-learn", level: 90 },
-      { name: "Pandas", level: 92 },
-      { name: "NumPy", level: 90 },
-    ],
-  },
-  {
-    title: "Databases",
-    icon: Database,
-    color: "text-emerald-500",
-    bgColor: "bg-emerald-500/10",
-    skills: [
-      { name: "MySQL", level: 85 },
-      { name: "MongoDB", level: 75 },
-    ],
-  },
-  {
-    title: "Tools",
-    icon: Wrench,
-    color: "text-amber-500",
-    bgColor: "bg-amber-500/10",
-    skills: [
-      { name: "Git", level: 88 },
-      { name: "GitHub", level: 90 },
-      { name: "VS Code", level: 95 },
-      { name: "Jupyter", level: 88 },
-      { name: "Google Colab", level: 85 },
-    ],
-  },
-  {
-    title: "Concepts",
-    icon: Brain,
-    color: "text-rose-500",
-    bgColor: "bg-rose-500/10",
-    skills: [
-      { name: "Machine Learning", level: 88 },
-      { name: "Data Structures", level: 90 },
-      { name: "Operating Systems", level: 82 },
-      { name: "Computer Networks", level: 80 },
-      { name: "DBMS", level: 85 },
-      { name: "Project Management", level: 78 },
-    ],
-  },
-];
+import { skillCategories, softSkills } from "@/data/portfolio";
 
 export default function SkillsSection() {
   return (
@@ -135,6 +66,48 @@ export default function SkillsSection() {
               </Card>
             </motion.div>
           ))}
+        </div>
+
+        <div className="mt-16">
+          <motion.h3
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-2xl font-semibold mb-2 text-center"
+          >
+            Additional Strengths
+          </motion.h3>
+          <p className="text-muted-foreground text-center mb-10">
+            Beyond code — the human skills that move projects forward
+          </p>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {softSkills.map((skill, index) => (
+              <motion.div
+                key={skill.name}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.08 }}
+                className="group"
+              >
+                <Card
+                  className="p-6 h-full bg-card/80 backdrop-blur-2xl border border-border/60 group-hover:border-accent/40 group-hover:shadow-[0_0_40px_rgba(94,234,212,0.22)] group-hover:-translate-y-1 transition-all duration-300"
+                  data-testid={`card-soft-skill-${index}`}
+                >
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="p-2 rounded-md bg-accent/10">
+                      <skill.icon className="h-5 w-5 text-accent" />
+                    </div>
+                    <h4 className="text-lg font-semibold">{skill.name}</h4>
+                  </div>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {skill.description}
+                  </p>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

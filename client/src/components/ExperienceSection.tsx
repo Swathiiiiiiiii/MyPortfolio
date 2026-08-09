@@ -3,45 +3,7 @@ import { Briefcase, GraduationCap, Calendar, MapPin } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import SectionHeader from "./SectionHeader";
-
-const experiences = [
-  {
-    type: "work",
-    title: "Apprentice",
-    company: "Morgan Stanley",
-    location: "Bangalore, Karnataka",
-    period: "Current",
-    description:
-      "Working as an apprentice, gaining hands-on experience in financial technology and software development practices at one of the world's leading fintech companies.",
-    skills: ["Financial Tech", "Software Development", "Problem Solving"],
-    featured: true,
-  },
-];
-
-const education = [
-  {
-    degree: "B.E. in Computer Science",
-    institution: "Siddaganga Institute of Technology",
-    location: "Tumkur, Karnataka",
-    period: "Dec 2022 – Dec 2026",
-    grade: "CGPA: 9.7",
-    featured: true,
-  },
-  {
-    degree: "Pre-University (PCMB Stream)",
-    institution: "Jawahar Navodaya Vidyalaya",
-    location: "Hassan, Karnataka",
-    period: "June 2020 – Mar 2022",
-    grade: "93%",
-  },
-  {
-    degree: "Secondary Education",
-    institution: "Jawahar Navodaya Vidyalaya",
-    location: "Hassan, Karnataka",
-    period: "June 2019 – May 2020",
-    grade: "93%",
-  },
-];
+import { experiences, education } from "@/data/portfolio";
 
 export default function ExperienceSection() {
   return (
@@ -83,9 +45,9 @@ export default function ExperienceSection() {
                     }`}
                     data-testid={`card-experience-${index}`}
                   >
-                    {exp.featured && (
+                    {exp.status && (
                       <Badge className="mb-4 bg-gradient-to-r from-primary to-accent border-0 text-white">
-                        Featured
+                        {exp.status}
                       </Badge>
                     )}
                     <h4 className="text-xl font-semibold mb-1">{exp.title}</h4>
@@ -151,9 +113,9 @@ export default function ExperienceSection() {
                       }`}
                       data-testid={`card-education-${index}`}
                     >
-                      {edu.featured && (
+                      {edu.status && (
                         <Badge className="mb-4 bg-gradient-to-r from-primary to-accent border-0 text-white">
-                          Current
+                          {edu.status}
                         </Badge>
                       )}
                       <h4 className="text-lg font-semibold mb-1">

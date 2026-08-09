@@ -1,14 +1,17 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDown, Github, Linkedin, Mail, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { profile, projects } from "@/data/portfolio";
+import { generateResumePdf } from "@/lib/resume";
 
-const roles = [
-  "Computer Science Engineer",
-  "Machine Learning Enthusiast",
-  "Blockchain Developer",
-  "AI Innovator",
-  "Full Stack Developer",
+const roles = profile.roles;
+
+const stats = [
+  { value: "8.96", label: "CGPA" },
+  { value: `${projects.length}+`, label: "Projects" },
+  { value: "Morgan Stanley", label: "Apprenticeship" },
+  { value: "2026", label: "CSE Graduate" },
 ];
 
 export default function HeroSection() {
@@ -52,12 +55,28 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="min-h-screen flex items-center justify-center relative px-6 pt-24"
+      className="min-h-screen flex items-center justify-center relative px-6 pt-28 pb-16"
     >
-      {/* soft radial glow behind the hero for a more futuristic focus */}
+      {/* soft radial glow + fine grid for a futuristic focus */}
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.12),_transparent_55%),radial-gradient(circle_at_bottom,_rgba(129,140,248,0.18),_transparent_55%)]" />
+      <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.35] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)] bg-[linear-gradient(to_right,hsl(var(--border)/0.5)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.5)_1px,transparent_1px)] bg-[size:44px_44px]" />
 
       <div className="max-w-5xl mx-auto text-center">
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="mb-8 flex justify-center"
+        >
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary backdrop-blur-md">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+            </span>
+            Open to new opportunities
+          </span>
+        </motion.div>
+
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -65,10 +84,10 @@ export default function HeroSection() {
           className="mb-8"
         >
           <div className="relative inline-block">
-            <div className="w-40 h-40 md:w-52 md:h-52 rounded-full bg-gradient-to-br from-primary via-amber-500 to-accent p-1 mx-auto">
+            <div className="w-36 h-36 md:w-44 md:h-44 rounded-full bg-gradient-to-br from-primary via-amber-500 to-accent p-1 mx-auto">
               <div className="w-full h-full rounded-full bg-card flex items-center justify-center overflow-hidden">
-                <div className="text-6xl md:text-7xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                  AS
+                <div className="text-5xl md:text-6xl font-display font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                  {profile.initials}
                 </div>
               </div>
             </div>
@@ -91,10 +110,10 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6"
+          className="text-5xl md:text-7xl lg:text-8xl font-display font-bold tracking-tight mb-6 text-balance"
         >
           <span className="bg-gradient-to-r from-primary via-amber-400 to-accent bg-clip-text text-transparent">
-            A N Swathi
+            {profile.name}
           </span>
         </motion.h1>
 
@@ -104,7 +123,7 @@ export default function HeroSection() {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="h-12 md:h-14 mb-8"
         >
-          <p className="text-xl md:text-2xl text-muted-foreground">
+          <p className="text-xl md:text-2xl text-muted-foreground font-display">
             <span className="text-foreground font-medium">{displayText}</span>
             <span className="animate-pulse text-primary">|</span>
           </p>
@@ -114,11 +133,11 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
+          className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed text-pretty"
         >
-          Pursuing B.E. in Computer Science at SIT with{" "}
-          <span className="text-primary font-semibold">9.7 CGPA</span>, crafting
-          high-impact solutions across{" "}
+          B.E. in Computer Science from SIT, graduated{" "}
+          <span className="text-primary font-semibold">July 2026 with 8.96 CGPA</span>.
+          Crafting high-impact solutions across{" "}
           <span className="text-accent font-semibold">
             AI, Blockchain, and Cybersecurity
           </span>{" "}
@@ -129,7 +148,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="flex flex-wrap justify-center gap-4 mb-12"
+          className="flex flex-wrap justify-center gap-4 mb-14"
         >
           <Button
             size="lg"
@@ -142,6 +161,15 @@ export default function HeroSection() {
           <Button
             size="lg"
             variant="outline"
+            onClick={() => generateResumePdf()}
+            data-testid="button-download-resume"
+          >
+            <Download className="mr-2 h-4 w-4" />
+            Download Resume
+          </Button>
+          <Button
+            size="lg"
+            variant="ghost"
             onClick={scrollToContact}
             data-testid="button-contact"
           >
@@ -150,47 +178,46 @@ export default function HeroSection() {
           </Button>
         </motion.div>
 
+        {/* stats strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.65 }}
+          className="mx-auto mb-12 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-border/60 bg-border/40 md:grid-cols-4"
+        >
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="bg-card/70 backdrop-blur-xl px-4 py-5"
+            >
+              <div className="text-lg md:text-xl font-display font-bold text-foreground leading-tight">
+                {stat.value}
+              </div>
+              <div className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">
+                {stat.label}
+              </div>
+            </div>
+          ))}
+        </motion.div>
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.7 }}
           className="flex justify-center gap-4"
         >
-          <Button
-            size="icon"
-            variant="ghost"
-            asChild
-            data-testid="link-github"
-          >
-            <a
-              href="https://github.com/Swathiiiiiiiii"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+          <Button size="icon" variant="ghost" asChild data-testid="link-github">
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <Github className="h-5 w-5" />
             </a>
           </Button>
-          <Button
-            size="icon"
-            variant="ghost"
-            asChild
-            data-testid="link-linkedin"
-          >
-            <a
-              href="https://linkedin.com/in/swathi-gowda-7713b71bb"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+          <Button size="icon" variant="ghost" asChild data-testid="link-linkedin">
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <Linkedin className="h-5 w-5" />
             </a>
           </Button>
-          <Button
-            size="icon"
-            variant="ghost"
-            asChild
-            data-testid="link-email"
-          >
-            <a href="mailto:swathi.1si22cs001@gmail.com">
+          <Button size="icon" variant="ghost" asChild data-testid="link-email">
+            <a href={`mailto:${profile.email}`} aria-label="Email">
               <Mail className="h-5 w-5" />
             </a>
           </Button>

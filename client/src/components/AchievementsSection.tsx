@@ -1,72 +1,9 @@
 import { motion } from "framer-motion";
-import {
-  Trophy,
-  Award,
-  Medal,
-  BookOpen,
-  Users,
-  Zap,
-} from "lucide-react";
+import { Trophy, BookOpen, Users } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import SectionHeader from "./SectionHeader";
-
-const achievements = [
-  {
-    title: "3rd Place - HackkShetra 2024",
-    subtitle: "Cybersecurity Track",
-    organization: "VVCE Mysore",
-    icon: Trophy,
-    color: "text-yellow-500",
-    bgColor: "bg-yellow-500/10",
-    borderColor: "border-yellow-500/30",
-  },
-  {
-    title: "Hackathon Winner",
-    subtitle: "Smart India Hackathon 2023/24",
-    organization: "Ministry of Education",
-    icon: Award,
-    color: "text-primary",
-    bgColor: "bg-primary/10",
-    borderColor: "border-primary/30",
-  },
-];
-
-const certifications = [
-  {
-    title: "DSA Certificate",
-    platform: "GeeksforGeeks",
-    date: "Sep 2024",
-    icon: BookOpen,
-  },
-  {
-    title: "Intro to Machine Learning",
-    platform: "NPTEL",
-    date: "Oct 2024",
-    icon: BookOpen,
-  },
-  {
-    title: "Web Dev Bootcamp",
-    platform: "Udemy",
-    date: "Jan 2024",
-    icon: BookOpen,
-  },
-  {
-    title: "Python & GitHub Web Dev",
-    platform: "Online",
-    date: "July 2024",
-    icon: BookOpen,
-  },
-];
-
-const extracurricular = [
-  {
-    title: "7+ Hackathons",
-    organization: "Including SIH 2023/24 & HackkShetra",
-    icon: Zap,
-    description: "Active participant in national-level hackathons and coding competitions",
-  },
-];
+import { achievements, certifications, extracurricular } from "@/data/portfolio";
 
 export default function AchievementsSection() {
   return (
@@ -151,7 +88,7 @@ export default function AchievementsSection() {
                   >
                     <div className="flex items-center gap-4">
                       <div className="p-2 rounded-md bg-muted">
-                        <cert.icon className="h-4 w-4 text-muted-foreground" />
+                        <BookOpen className="h-4 w-4 text-muted-foreground" />
                       </div>
                       <div>
                         <h4 className="font-medium">{cert.title}</h4>

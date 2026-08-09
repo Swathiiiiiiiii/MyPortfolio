@@ -8,33 +8,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import SectionHeader from "./SectionHeader";
+import { contactInfo as contactData } from "@/data/portfolio";
 
-const contactInfo = [
-  {
-    icon: Mail,
-    label: "Email",
-    value: "swathigowda1035@gmail.com",
-    href: "mailto:swathigowda1035@gmail.com",
-  },
-  {
-    icon: Linkedin,
-    label: "LinkedIn",
-    value: "swathi-gowda-7713b71bb",
-    href: "https://linkedin.com/in/swathi-gowda-7713b71bb",
-  },
-  {
-    icon: Github,
-    label: "GitHub",
-    value: "Swathiiiiiiiii",
-    href: "https://github.com/Swathiiiiiiiii",
-  },
-  {
-    icon: MapPin,
-    label: "Location",
-    value: "Karnataka, India",
-    href: "#",
-  },
-];
+const iconMap = { Email: Mail, LinkedIn: Linkedin, GitHub: Github, Location: MapPin } as const;
+const contactInfo = contactData.map((c) => ({
+  ...c,
+  icon: iconMap[c.label as keyof typeof iconMap] ?? Mail,
+}));
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
